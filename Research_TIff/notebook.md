@@ -2,7 +2,7 @@
 
 **Topic:** Representing textbook permutations in Lean  
 **Supervisor:** Christian Ikenmeyer  
-**Last updated:** 25 November 2026  
+**Last updated:** 3 December 2026  
 **Audience:** Mathematicians familiar with sets, functions and groups, but new to Lean.
 
 This is the working reference for the **current final-essay plan**. It contains present conclusions, supporting examples, source locations, and clearly marked sections still to develop. It follows writing order, not discovery order.
@@ -23,7 +23,7 @@ The [research journal](journal.md) records the development of the ideas, superse
 | 4 | [Cycle graphs](#4-cycle-graphs-preserving-orbits-after-forgetting-information) | What is lost, what survives, and how the directed formulation is connected | Developed; in local essay |
 | 5 | [Cycles](#5-cycles-construction-and-certification) | General construction versus proof of the intended property | Developed; in local essay |
 | 6 | [Synthesis](#6-synthesis-what-the-examples-support) | Explain why broader results are reusable and how they link back to the textbook | Developed; in local essay |
-| 7 | [Prompting guidance](#7-practical-guidance-for-ai-assisted-formalisation) | Practical recommendations tied to the examples | Planned ending; effectiveness not tested |
+| 7 | [Prompting guidance](#7-practical-guidance-for-ai-assisted-formalisation) | Practical recommendations tied to the examples and published prompts | Prompt templates located; ending still planned |
 
 “Developed” means explained for the essay, not newly verified by a Lean run. Verification is recorded separately below.
 
@@ -394,6 +394,14 @@ When writing the conclusion, evaluate both the correctness of a formal result an
 | The complete intended statement before its proof | Assess translation independently of proof completion |
 | Imported constructions and their hypotheses | Make reuse and remaining obligations visible |
 | Boundary examples, compilation and source versions | Make the evidence reproducible |
+
+### Published instructions used as a comparison point
+
+RepoProver's public sketcher template asks agents to use existing Mathlib types when available, preserve the mathematical meaning of statements and state their hypotheses explicitly. It allows equivalent formulations and asks agents to document discrepancies and prove the equivalence. The mathematical reviewer template checks for the equivalence theorem and asks that the docstring record the discrepancy and reference the theorem. [Sketcher prompt](https://github.com/facebookresearch/repoprover/blob/386adba3df572cb71df534add2c764e071898a2e/src/repoprover/agents/contributor.py#L236-L276) · [Mathematical reviewer prompt](https://github.com/facebookresearch/repoprover/blob/386adba3df572cb71df534add2c764e071898a2e/src/repoprover/agents/reviewers.py#L196-L238).
+
+The prompt builder inserts details such as the chapter identifier and source and target paths, and includes lessons from prior work. Cite the released text as a prompt template. Exact chapter-run prompts and transcripts were not located in the checked research fork. [Prompt assembly](https://github.com/facebookresearch/repoprover/blob/386adba3df572cb71df534add2c764e071898a2e/src/repoprover/agents/contributor.py#L833-L853).
+
+Use this evidence when assessing why the formalisation reuses library definitions and when discussing its link to the textbook. Check which guidance the published prompts already give before proposing additions. In particular, the equivalence requirement gives a criterion for evaluating how explicitly the directed graph statement is recovered from the simple-graph result. The source inspection does not establish why an individual agent made a choice.
 
 ### Draft prompt fragment
 
