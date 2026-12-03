@@ -1,7 +1,7 @@
 # MA395 Research Journal
 
 **Supervisor:** Christian Ikenmeyer  
-**Last updated:** 25 November 2026
+**Last updated:** 3 December 2026
 
 This journal records daily progress, decisions and next steps.
 
@@ -16,7 +16,7 @@ The [research notebook](notebook.md) contains detailed observations, mathematica
 
 Entries below preserve what was understood or planned at their recorded time. Old deadlines, code drafts and descriptions of notebook policy are historical. **The current policy, agreed 18 November, is: notebook = current essay material; journal = research history, revisions and deferred work.**
 
-## Current position — 25 November 2026
+## Current position — 3 December 2026
 
 | Topic | Current use |
 |---|---|
@@ -26,7 +26,7 @@ Entries below preserve what was understood or planned at their recorded time. Ol
 | Directed cycle graphs | Explain information loss and preservation of orbit components; specify the required bridge |
 | Cycles | Main construction-versus-certification case, including repeated-entry counterexample |
 | Generality and fidelity | Synthesise the distinct choices without claiming a universal AI tendency |
-| Prompting guidance | Planned conclusion grounded in those examples; no measured improvement claimed |
+| Prompting guidance | Planned conclusion grounded in the examples and published RepoProver prompt templates |
 
 The local essay develops the shared-type, transposition, cycle-graph and cycle-construction cases and synthesises the latter three. The essay also includes the guide to abbrev, def and notation. Prompting guidance remains planned material.
 
@@ -590,6 +590,14 @@ The earlier experiment plan used unrelated toy examples and included infix opera
 After approval, added the guide after the shared-type section, with compact source tables for the three code excerpts. XeLaTeX rebuilt the local draft successfully. The guide is on page 3 of the eight-page PDF.
 
 The follow-up asked how to choose between an abbreviation and notation when either could express the same thing. Prepared two side-by-side examples for the guide. A standalone Lean 4.28.0 check confirmed that the name `Perms 4` and the bracket form `P[4]` produce the same permutation type with the same group structure available, and that an illustrative alias `adjacentSwap i` agrees with the existing notation `s[i]` for permutations of four positions. The proposed LaTeX addition compiled in a temporary copy. A follow-up asked whether the two forms have any practical differences. A second Lean check verified equality of the inferred group structures by `rfl`; with notation display disabled, the printed definitions retained `Perms 4` for the abbreviation and showed `Equiv.Perm (Fin 4)` for the bracket form. The expanded proposal explains the difference between the retained name and the written shorthand. After approval, placed the two examples below the three-command guide. The expanded subsection distinguishes the retained name from the bracket spelling and explains when each helps a reader. XeLaTeX successfully rebuilt the nine-page essay, with the new subsection on page 4.
+
+## 3 December 2026 — Located the authors’ published agent prompts
+
+Checked the tracked file names and prompt-related text in the research fork at `dd19b5426c7ea7932bde2ae913857f339036066e`, which matched GitHub `main` at the time of inspection. The repo contains the formalisation, supporting material and research records. The search found no files containing the original team's agent prompts or saved run transcripts. Followed the formalisation README's link to the separate RepoProver repository and located prompt templates in the Python source. [Fork README](https://github.com/Tiff223/formalisation-algebraic-combinatorics/blob/dd19b5426c7ea7932bde2ae913857f339036066e/README.md) · [RepoProver](https://github.com/facebookresearch/repoprover#readme).
+
+The sketcher template explicitly asks agents to document differences from the source and prove equivalence when using alternative formulations. The reviewer checks for the equivalence theorem and its reference in the docstring. This gives a source-backed comparison point for the permutation graph passage and the planned prompting guidance. The public code assembles prompts using task details and prior work. This inspection identified the templates, without reconstructing the full prompts for the permutation run. [Sketcher prompt](https://github.com/facebookresearch/repoprover/blob/386adba3df572cb71df534add2c764e071898a2e/src/repoprover/agents/contributor.py#L236-L276) · [Reviewer prompt](https://github.com/facebookresearch/repoprover/blob/386adba3df572cb71df534add2c764e071898a2e/src/repoprover/agents/reviewers.py#L196-L238) · [Prompt assembly](https://github.com/facebookresearch/repoprover/blob/386adba3df572cb71df534add2c764e071898a2e/src/repoprover/agents/contributor.py#L833-L853).
+
+Added the source locations to the research notebook. The local essay was not edited and no Lean check was run for this source inspection.
 
 ## Archive — Research notebook before the 18 November reorganisation
 
